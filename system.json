@@ -53,6 +53,17 @@
 			}
 		},
 		{
+			"label": "Support Allies",
+			"type": "Actor",
+			"name": "support-allies",
+			"path": "packs/support-allies",
+			"system": "projectfu",
+			"ownership": {
+				"PLAYER": "OBSERVER",
+				"ASSISTANT": "OWNER"
+			}
+		},
+		{
 			"label": "Classes",
 			"type": "Item",
 			"name": "classes",
@@ -234,7 +245,7 @@
 			"name": "Bestiary",
 			"sorting": "a",
 			"color": "#532853",
-			"packs": ["npcs"]
+			"packs": ["npcs", "support-allies"]
 		},
 		{
 			"name": "Character Creation",

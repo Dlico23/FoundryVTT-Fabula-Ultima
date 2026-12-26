@@ -1,0 +1,138 @@
+{
+  "name": "Support Ally: Free Reroll",
+  "type": "npc",
+  "img": "icons/svg/mystery-man.svg",
+  "system": {
+    "rank": {
+      "value": "companion"
+    },
+    "level": {
+      "value": 5
+    }
+  },
+  "prototypeToken": {
+    "name": "Support Ally: Free Reroll",
+    "disposition": 1,
+    "actorLink": true,
+    "texture": {
+      "src": "icons/svg/mystery-man.svg"
+    }
+  },
+  "items": [],
+  "effects": [
+    {
+      "name": "Free Reroll",
+      "img": "icons/svg/aura.svg",
+      "type": "base",
+      "system": {
+        "rules": {
+          "elements": {
+            "m2": {
+              "trigger": {
+                "type": "projectfu.renderCheckRuleTrigger",
+                "checkTypes": [
+                  "accuracy",
+                  "magic"
+                ],
+                "eventRelation": "",
+                "itemGroups": [],
+                "local": false
+              },
+              "selector": "self",
+              "enabled": true,
+              "predicates": {
+                "p2": {
+                  "type": "projectfu.progressTrackRulePredicate",
+                  "identifier": "free-reroll",
+                  "comparisonOperator": "lessThan",
+                  "value": 1
+                },
+                "p3": {
+                  "type": "projectfu.factionRelationRulePredicate",
+                  "relation": "ally",
+                  "inclusive": false,
+                  "source": true
+                }
+              },
+              "actions": {
+                "a1": {
+                  "type": "projectfu.rerollCheckRuleAction",
+                  "identifier": "free-reroll"
+                }
+              },
+              "targetStatus": ""
+            },
+            "m3": {
+              "trigger": {
+                "type": "projectfu.combatRuleTrigger",
+                "eventType": "startOfFaction",
+                "faction": "ally",
+                "parity": "",
+                "eventRelation": ""
+              },
+              "selector": "self",
+              "enabled": true,
+              "predicates": {},
+              "actions": {
+                "a1": {
+                  "type": "projectfu.updateTrackRuleAction",
+                  "action": "reset",
+                  "identifier": "free-reroll",
+                  "amount": "",
+                  "notify": false,
+                  "direct": true
+                }
+              },
+              "targetStatus": ""
+            }
+          },
+          "progress": {
+            "enabled": true,
+            "id": "free-reroll",
+            "name": "Free Reroll",
+            "current": 0,
+            "max": 1,
+            "step": 1
+          }
+        }
+      },
+      "_id": "6mYFxcOP4TDhtyyL",
+      "disabled": false,
+      "description": "<p>Once per turn of the allied faction, shared by the party, an ally can reroll one die of an Accuracy or Magic Check for free, whatever its outcome.</p>",
+      "transfer": false,
+      "statuses": [],
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "coreVersion": "14.371",
+        "systemId": "projectfu",
+        "systemVersion": "#{VERSION}#",
+        "createdTime": 1798300000000,
+        "modifiedTime": 1798300000000,
+        "lastModifiedBy": null,
+        "exportSource": null
+      },
+      "_key": "!actors.effects!ZyDwsjVS57Wj4G9g.6mYFxcOP4TDhtyyL"
+    }
+  ],
+  "folder": null,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "coreVersion": "14.371",
+    "systemId": "projectfu",
+    "systemVersion": "#{VERSION}#",
+    "createdTime": 1798300000000,
+    "modifiedTime": 1798300000000,
+    "lastModifiedBy": null,
+    "exportSource": null
+  },
+  "_id": "ZyDwsjVS57Wj4G9g",
+  "sort": 0,
+  "_key": "!actors!ZyDwsjVS57Wj4G9g"
+}

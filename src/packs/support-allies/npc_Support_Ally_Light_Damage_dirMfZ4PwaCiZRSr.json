@@ -1,0 +1,95 @@
+{
+  "name": "Support Ally: Light Damage",
+  "type": "npc",
+  "img": "icons/svg/mystery-man.svg",
+  "system": {
+    "rank": {
+      "value": "companion"
+    },
+    "level": {
+      "value": 5
+    }
+  },
+  "prototypeToken": {
+    "name": "Support Ally: Light Damage",
+    "disposition": 1,
+    "actorLink": true,
+    "texture": {
+      "src": "icons/svg/mystery-man.svg"
+    }
+  },
+  "items": [],
+  "effects": [
+    {
+      "name": "Light on All Enemies",
+      "img": "icons/svg/aura.svg",
+      "type": "base",
+      "system": {
+        "rules": {
+          "elements": {
+            "v1": {
+              "trigger": {
+                "type": "projectfu.combatRuleTrigger",
+                "eventType": "endOfFaction",
+                "parity": "",
+                "eventRelation": "",
+                "faction": "ally"
+              },
+              "selector": "enemies",
+              "enabled": true,
+              "predicates": {},
+              "actions": {
+                "a1": {
+                  "type": "projectfu.applyDamageRuleAction",
+                  "amount": "10",
+                  "damageType": "light",
+                  "traits": {
+                    "entries": []
+                  }
+                }
+              },
+              "targetStatus": ""
+            }
+          }
+        }
+      },
+      "_id": "vFHmTFowv9rQOFeR",
+      "disabled": false,
+      "description": "<p>At the end of the allied faction turn, every enemy suffers 10 light damage.</p>",
+      "transfer": false,
+      "statuses": [],
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "coreVersion": "14.371",
+        "systemId": "projectfu",
+        "systemVersion": "#{VERSION}#",
+        "createdTime": 1798300000000,
+        "modifiedTime": 1798300000000,
+        "lastModifiedBy": null,
+        "exportSource": null
+      },
+      "_key": "!actors.effects!dirMfZ4PwaCiZRSr.vFHmTFowv9rQOFeR"
+    }
+  ],
+  "folder": null,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "coreVersion": "14.371",
+    "systemId": "projectfu",
+    "systemVersion": "#{VERSION}#",
+    "createdTime": 1798300000000,
+    "modifiedTime": 1798300000000,
+    "lastModifiedBy": null,
+    "exportSource": null
+  },
+  "_id": "dirMfZ4PwaCiZRSr",
+  "sort": 0,
+  "_key": "!actors!dirMfZ4PwaCiZRSr"
+}

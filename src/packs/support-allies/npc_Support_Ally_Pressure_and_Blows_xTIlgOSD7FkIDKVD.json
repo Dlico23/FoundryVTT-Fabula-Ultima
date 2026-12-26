@@ -1,0 +1,118 @@
+{
+  "name": "Support Ally: Pressure and Blows",
+  "type": "npc",
+  "img": "icons/svg/mystery-man.svg",
+  "system": {
+    "rank": {
+      "value": "companion"
+    },
+    "level": {
+      "value": 5
+    }
+  },
+  "prototypeToken": {
+    "name": "Support Ally: Pressure and Blows",
+    "disposition": 1,
+    "actorLink": true,
+    "texture": {
+      "src": "icons/svg/mystery-man.svg"
+    }
+  },
+  "items": [],
+  "effects": [
+    {
+      "name": "Pressure and Blows",
+      "img": "icons/svg/aura.svg",
+      "type": "base",
+      "system": {
+        "rules": {
+          "elements": {
+            "n1": {
+              "trigger": {
+                "type": "projectfu.combatRuleTrigger",
+                "eventType": "endOfFaction",
+                "parity": "odd",
+                "eventRelation": "",
+                "faction": "ally"
+              },
+              "selector": "enemies",
+              "enabled": true,
+              "predicates": {},
+              "actions": {
+                "a1": {
+                  "type": "projectfu.updateTrackRuleAction",
+                  "action": "update",
+                  "identifier": "pressure",
+                  "amount": "1",
+                  "notify": false,
+                  "direct": true
+                }
+              },
+              "targetStatus": ""
+            },
+            "n2": {
+              "trigger": {
+                "type": "projectfu.combatRuleTrigger",
+                "eventType": "endOfFaction",
+                "parity": "even",
+                "eventRelation": "",
+                "faction": "ally"
+              },
+              "selector": "enemies",
+              "enabled": true,
+              "predicates": {},
+              "actions": {
+                "a1": {
+                  "type": "projectfu.applyDamageRuleAction",
+                  "amount": "50/$tc",
+                  "damageType": "physical",
+                  "traits": {
+                    "entries": []
+                  }
+                }
+              },
+              "targetStatus": ""
+            }
+          }
+        }
+      },
+      "_id": "QGR0ON8QluwCd21e",
+      "disabled": false,
+      "description": "<p>At the end of the allied faction turn: on odd rounds the Pressure of the enemies grows by 1 (needs the optional Pressure System); on even rounds 50 physical damage is split among the enemies.</p>",
+      "transfer": false,
+      "statuses": [],
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "coreVersion": "14.371",
+        "systemId": "projectfu",
+        "systemVersion": "#{VERSION}#",
+        "createdTime": 1798300000000,
+        "modifiedTime": 1798300000000,
+        "lastModifiedBy": null,
+        "exportSource": null
+      },
+      "_key": "!actors.effects!xTIlgOSD7FkIDKVD.QGR0ON8QluwCd21e"
+    }
+  ],
+  "folder": null,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "coreVersion": "14.371",
+    "systemId": "projectfu",
+    "systemVersion": "#{VERSION}#",
+    "createdTime": 1798300000000,
+    "modifiedTime": 1798300000000,
+    "lastModifiedBy": null,
+    "exportSource": null
+  },
+  "_id": "xTIlgOSD7FkIDKVD",
+  "sort": 0,
+  "_key": "!actors!xTIlgOSD7FkIDKVD"
+}
