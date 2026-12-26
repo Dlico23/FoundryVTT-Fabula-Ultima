@@ -618,20 +618,26 @@ function onRenderChatMessage(message, html) {
 			event.preventDefault();
 			if (!disabled) {
 				disabled = true;
-				const targets = await Pipeline.getSingleTarget(event);
-				if (event.ctrlKey || event.metaKey) {
+				try {
+					const targets = await Pipeline.getSingleTarget(event);
 					const fields = StringUtils.fromBase64(element.dataset.fields);
-					const damageData = new DamageData(fields.damageData);
-					const traits = fields.traits;
-					await customizeDamage(event, targets, damageData, traits);
-				} else {
-					const inspector = CheckConfiguration.inspect(message);
-					const damageData = inspector.getDamage();
-					const traits = inspector.getTraits();
-
-					handleDamageApplication(event, targets, sourceInfo, damageData, {}, traits);
+					// The damage prompt of a rule element is not a check: only its button carries the damage
+					const isCheck = !!message.getFlag(SYSTEM, Flags.ChatMessage.Check)?.additionalData;
+					if (event.ctrlKey || event.metaKey || !isCheck) {
+						const damageData = new DamageData(fields.damageData);
+						const traits = fields.traits ?? [];
+						if (event.ctrlKey || event.metaKey) {
+							await customizeDamage(event, targets, damageData, traits);
+						} else {
+							await handleDamageApplication(event, targets, sourceInfo, damageData, {}, traits);
+						}
+					} else {
+						const inspector = CheckConfiguration.inspect(message);
+						await handleDamageApplication(event, targets, sourceInfo, inspector.getDamage(), {}, inspector.getTraits());
+					}
+				} finally {
+					disabled = false;
 				}
-				disabled = false;
 			}
 		}),
 	);
@@ -722,9 +728,11 @@ async function promptApply(request) {
 		new ChatAction('applyDamage', icon, tooltip, {
 			damageData: damageData,
 			sourceInfo: request.sourceInfo,
+			traits: [...request.traits],
 		}).requiresOwner(),
 	];
 	let flags = Pipeline.initializedFlags(Flags.ChatMessage.Damage, damageData.total);
+	flags = Pipeline.setFlag(flags, Flags.ChatMessage.Source, request.sourceInfo);
 	flags = Pipeline.setFlag(flags, Flags.ChatMessage.Check, true);
 	ChatMessage.create({
 		flags: flags,
